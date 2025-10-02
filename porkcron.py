@@ -38,8 +38,15 @@ def main() -> None:
 
         logging.info(f"downloading SSL bundle for {domain}")
         req = request.Request(url, data=body, headers=headers, method="POST")
-        with request.urlopen(req) as resp:
-            data = json.load(resp)
+        try:
+            with request.urlopen(req) as resp:
+                data = json.load(resp)
+        except Exception as e:
+             print(f"Error details: {e}")
+             if hasattr(e, 'read'):
+                 error_body = e.read().decode()
+                 print(f"Error response body: {error_body}")
+             raise
 
         if data["status"] == "ERROR":
             exit(data["message"])
