@@ -67,6 +67,8 @@ Run the following commands:
 
 ```shell
 cd docker
+ln ../.env 
+ln ../porkcron.py 
 docker compose up
 ```
 
